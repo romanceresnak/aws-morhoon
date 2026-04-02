@@ -1,0 +1,7 @@
+{
+  "name": "moorhuhn-common-layer",
+  "version": "1.0.0",
+  "description": "Common utilities for Moorhuhn Lambda functions",
+  "main": "index.js",
+  "license": "MIT"
+}

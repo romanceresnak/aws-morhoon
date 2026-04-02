@@ -1,0 +1,20 @@
+{
+  "name": "get-leaderboard-lambda",
+  "version": "1.0.0",
+  "description": "Lambda function for retrieving game leaderboard",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": ["lambda", "aws", "moorhuhn"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.490.0",
+    "@aws-sdk/lib-dynamodb": "^3.490.0"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.131",
+    "@types/node": "^20.11.0"
+  }
+}

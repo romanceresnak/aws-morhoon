@@ -1,0 +1,27 @@
+{
+  "name": "moorhuhn-cloud",
+  "version": "1.0.0",
+  "description": "Moorhuhn-as-a-Service - Classic chicken hunting game on AWS Serverless",
+  "private": true,
+  "scripts": {
+    "deploy": "./setup-and-deploy.sh",
+    "destroy": "./cleanup.sh",
+    "dev": "cd frontend && npm start",
+    "clean": "rm -rf node_modules frontend/node_modules infra/node_modules backend/*/node_modules"
+  },
+  "keywords": [
+    "aws",
+    "serverless",
+    "cdk",
+    "game",
+    "phaser",
+    "react",
+    "lambda",
+    "dynamodb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
