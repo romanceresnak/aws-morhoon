@@ -68,13 +68,6 @@ export class MoorhuhnStack extends cdk.Stack {
     // 3. Lambda Functions
     // ============================================
 
-    // Shared Lambda Layer (if needed for common dependencies)
-    const commonLayer = new lambda.LayerVersion(this, 'CommonLayer', {
-      code: lambda.Code.fromAsset('../backend/layers/common'),
-      compatibleRuntimes: [lambda.Runtime.NODEJS_20_X],
-      description: 'Common utilities for Moorhuhn lambdas',
-    });
-
     // Submit Score Lambda
     const submitScoreLambda = new lambda.Function(this, 'SubmitScoreFunction', {
       functionName: 'moorhuhn-submit-score',

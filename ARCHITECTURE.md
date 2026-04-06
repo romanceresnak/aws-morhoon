@@ -10,45 +10,7 @@ Moorhuhn-as-a-Service is built on **AWS serverless architecture**, which provide
 
 ## High-Level Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                        PLAYER (Browser)                         │
-│                     React + Phaser.js                           │
-└────────────┬────────────────────────────────────┬───────────────┘
-             │                                    │
-             │ HTTPS                              │ HTTPS
-             ▼                                    ▼
-    ┌────────────────┐                  ┌─────────────────┐
-    │   CloudFront   │◄─────────────────│   API Gateway   │
-    │      (CDN)     │   Origin Request │   (REST API)    │
-    └────────┬───────┘                  └────────┬────────┘
-             │                                    │
-             │                                    │
-    ┌────────▼───────┐                           │
-    │   S3 Bucket    │                           │
-    │  (Static Web)  │                  ┌────────▼────────────┐
-    │  - index.html  │                  │  AWS Lambda         │
-    │  - app.js      │                  │  ┌───────────────┐  │
-    │  - assets/     │                  │  │ Submit Score  │  │
-    └────────────────┘                  │  └───────┬───────┘  │
-                                        │  ┌───────▼───────┐  │
-                                        │  │ Get Leaderbd  │  │
-                                        │  └───────┬───────┘  │
-                                        └──────────┼──────────┘
-                                                   │
-                                        ┌──────────▼──────────┐
-                                        │    DynamoDB         │
-                                        │  ┌──────────────┐   │
-                                        │  │MoorhuhnScores│   │
-                                        │  │  + ScoreIndex│   │
-                                        │  └──────────────┘   │
-                                        └─────────────────────┘
-                                                   │
-                                        ┌──────────▼──────────┐
-                                        │    SNS Topic        │
-                                        │ (New Records Alert) │
-                                        └─────────────────────┘
-```
+![Architecture](Architecture.png)
 
 ## Components in Detail
 
